@@ -1,0 +1,23 @@
+-- Install lazy.nvim (plugin manager) if missing
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
+  vim.fn.system({
+    "git",
+    "clone",
+    "--filter=blob:none",
+    "https://github.com/folke/lazy.nvim.git",
+    "--branch=stable",
+    lazypath,
+  })
+end
+vim.opt.rtp:prepend(lazypath)
+
+require("lazy").setup({
+  spec = {
+    { import = "plugins" }, -- loads every file in lua/plugins/
+  },
+  install = { colorscheme = { "catppuccin" } },
+  checker = { enabled = true, notify = false }, -- check for updates quietly
+  change_detection = { notify = false },
+  ui = { border = "rounded" },
+})
